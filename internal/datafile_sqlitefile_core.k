@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_sqlitefile_core;
 
 import std;
 

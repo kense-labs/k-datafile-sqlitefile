@@ -1,7 +1,7 @@
 namespace datafile_sqlitefile;
 
 import std;
-import .internal.core;
+import .internal.datafile_sqlitefile_core;
 
 struct SqliteHeader {
     ok:          bool = false,
@@ -24,12 +24,12 @@ fn read_header(hdr: const u8[:]) -> SqliteHeader {
     if hdr.len < 20 {
         return SqliteHeader { ok: false, rc: 1, last_offset: hdr.len, .. };
     }
-    if !core::check_magic(hdr) {
+    if !datafile_sqlitefile_core::check_magic(hdr) {
         return SqliteHeader { ok: false, rc: 2, last_offset: 0, .. };
     }
-    var page_size = core::be_u16(hdr, 16);
+    var page_size = datafile_sqlitefile_core::be_u16(hdr, 16);
     if page_size == 1 { page_size = 65536; }
-    if !core::is_pow2_page(page_size) {
+    if !datafile_sqlitefile_core::is_pow2_page(page_size) {
         return SqliteHeader { ok: false, rc: 3, last_offset: 16, .. };
     }
     let wv = hdr[18] as i64;
