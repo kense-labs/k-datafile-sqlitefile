@@ -1,0 +1,8 @@
+{
+  "scope": "SQLite 3 数据库文件头解析器，校验 16 字节魔数 \"SQLite format 3\\0\"、页大小 (512..65536 2的幂) 与格式版本，截断时报告最后可读偏移。",
+  "domain": "魔数、页大小、格式版本与截断缓冲共 16 组 SQLite 文件头验证。",
+  "mutant": [
+    "    if !core::is_pow2_page(page_size) {",
+    "    if page_size <= 0 {"
+  ]
+}
