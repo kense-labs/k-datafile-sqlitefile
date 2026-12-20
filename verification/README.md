@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `9c8a0223a7347600ac881cb0e9cdc9f591819039`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `98480b3f05b46bc3ef29ec0a94365bf7e759d05b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SQLite 3 数据库文件头解析器，校验 16 字节魔数 "SQLite format 3\0"、页大小 (512..65536 2的幂) 与格式版本，截断时报告最后可读偏移。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为魔数、页大小、格式版本与截断缓冲共 16 组 SQLite 文件头验证。
-- 契约文件 SHA-256 为 `0bf9fe5e570aaa191facc8b06ebbf1a2a51da1dfc4eb2e4981b8d0ac01f9070d`。
+- 契约文件 SHA-256 为 `0d70920806a3978e322f5152c265876395d473a46a774c981a4e16fc2cd8220a`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::is_pow2_page(page_size) {` 改为 `    if page_size <= 0 {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !datafile_sqlitefile_core::is_pow2_page(page_size) {` 改为 `    if page_size <= 0 {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
