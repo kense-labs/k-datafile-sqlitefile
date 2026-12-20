@@ -18,5 +18,20 @@ fn main() {
     let rb = datafile_sqlitefile::read_header(bad[..]);
     assert(!rb.ok && rb.rc == 3 && rb.last_offset == 16);
     assert(datafile_sqlitefile::sqlitefile_diagnostic(rb.rc) == "invalid_sqlite_page_size");
+
+    let short_h: const u8[4] = [83, 81, 76, 105];
+    let b1 = datafile_sqlitefile::read_header(short_h[..]);
+    assert(!b1.ok && b1.rc == 1);
+    var bad_m = make_hdr(16, 0, 1, 1);
+    bad_m[0] = 88;
+    let b2 = datafile_sqlitefile::read_header(bad_m[..]);
+    assert(!b2.ok && b2.rc == 2);
+    let bad_v = make_hdr(16, 0, 3, 1);
+    let b4 = datafile_sqlitefile::read_header(bad_v[..]);
+    assert(!b4.ok && b4.rc == 4);
+    assert(datafile_sqlitefile::sqlitefile_diagnostic(0) == "ok");
+    assert(datafile_sqlitefile::sqlitefile_diagnostic(1) == "truncated_sqlite_header");
+    assert(datafile_sqlitefile::sqlitefile_diagnostic(2) == "invalid_sqlite_magic");
+    assert(datafile_sqlitefile::sqlitefile_diagnostic(4) == "unsupported_sqlite_format_version");
     print("E2E OK");
 }
