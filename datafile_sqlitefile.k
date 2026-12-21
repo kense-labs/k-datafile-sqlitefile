@@ -12,7 +12,7 @@ struct SqliteHeader {
     last_offset: i64  = 0,
 }
 
-fn sqlitefile_diagnostic(rc: i64) -> const u8[:] {
+inline fn sqlitefile_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_sqlite_header"; }
     if rc == 2 { return "invalid_sqlite_magic"; }
@@ -20,7 +20,7 @@ fn sqlitefile_diagnostic(rc: i64) -> const u8[:] {
     return "unsupported_sqlite_format_version";
 }
 
-fn read_header(hdr: const u8[:]) -> SqliteHeader {
+inline fn read_header(hdr: const u8[:]) -> SqliteHeader {
     if hdr.len < 20 {
         return SqliteHeader { ok: false, rc: 1, last_offset: hdr.len, .. };
     }
@@ -34,7 +34,7 @@ fn read_header(hdr: const u8[:]) -> SqliteHeader {
     }
     let wv = hdr[18] as i64;
     let rv = hdr[19] as i64;
-    if (wv != 1 && wv != 2) || (rv != 1 && rv != 2) {
+    if (((wv - 1) | (rv - 1)) as! u64) > 1 {
         return SqliteHeader { ok: false, rc: 4, last_offset: 18, .. };
     }
     return SqliteHeader { ok: true, rc: 0, page_size: page_size, write_ver: wv, read_ver: rv, last_offset: 20 };
